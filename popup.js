@@ -14,7 +14,7 @@ function setStatus(text) {
 
 function setBusy(busy) {
   captureBtn.disabled = busy;
-  captureBtn.textContent = busy ? "采集中..." : "开始采集";
+  captureBtn.textContent = busy ? "Capturing..." : "Start Capture";
 }
 
 function normalizeConcurrency(value) {
@@ -32,7 +32,7 @@ chrome.storage.local.get(
 
 toggle.addEventListener("change", () => {
   chrome.storage.local.set({ [STORAGE_KEY]: toggle.checked }, () => {
-    setStatus(toggle.checked ? "已开启跨域图片代理模式" : "已关闭跨域图片代理模式");
+    setStatus(toggle.checked ? "Cross-origin image proxy enabled" : "Cross-origin image proxy disabled");
   });
 });
 
@@ -40,7 +40,7 @@ concurrency.addEventListener("change", () => {
   const value = normalizeConcurrency(concurrency.value);
   concurrency.value = value;
   chrome.storage.local.set({ [CONCURRENCY_KEY]: value }, () => {
-    setStatus(`图片采集并发已设为：${value === "infinite" ? "无限" : value}`);
+    setStatus(`Image capture concurrency set to: ${value === "infinite" ? "Unlimited" : value}`);
   });
 });
 
@@ -51,14 +51,14 @@ captureBtn.addEventListener("click", () => {
     setBusy(false);
     const err = chrome.runtime.lastError;
     if (err) {
-      setStatus(`采集失败：${err.message}`);
+      setStatus(`Capture failed: ${err.message}`);
       return;
     }
     if (!res || !res.ok) {
-      setStatus(`采集失败：${(res && res.error) || "未知错误"}`);
+      setStatus(`Capture failed: ${(res && res.error) || "Unknown error"}`);
       return;
     }
-    setStatus("已触发采集，请查看下载文件。");
+    setStatus("Capture started. Check the downloaded file.");
     setTimeout(() => window.close(), 600);
   });
 });

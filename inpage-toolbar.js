@@ -190,18 +190,18 @@
           <img class="title-logo" src="${logoUrl}" alt="" data-figma-capture-ignore="1" />
           <span data-figma-capture-ignore="1">Web to Figma</span>
         </div>
-        <button class="close" type="button" title="关闭" data-figma-capture-ignore="1">×</button>
+        <button class="close" type="button" title="Close" data-figma-capture-ignore="1">×</button>
       </div>
       <div class="body" data-figma-capture-ignore="1">
         <label class="row" data-figma-capture-ignore="1">
-          <span data-figma-capture-ignore="1">跨域图片代理模式</span>
+          <span data-figma-capture-ignore="1">Cross-origin image proxy</span>
           <span class="switch" data-figma-capture-ignore="1">
             <input id="figmaProxyToggle" type="checkbox" data-figma-capture-ignore="1" />
             <span class="switch-slider" data-figma-capture-ignore="1"></span>
           </span>
         </label>
         <label class="row" id="figmaConcurrencyRow" data-figma-capture-ignore="1">
-          <span data-figma-capture-ignore="1">图片采集并发</span>
+          <span data-figma-capture-ignore="1">Image capture concurrency</span>
           <select id="figmaProxyConcurrency" data-figma-capture-ignore="1">
             <option value="4">4</option>
             <option value="6">6</option>
@@ -210,18 +210,18 @@
             <option value="12">12</option>
             <option value="16">16</option>
             <option value="20">20</option>
-            <option value="infinite">无限</option>
+            <option value="infinite">Unlimited</option>
           </select>
         </label>
-        <p class="hint" data-figma-capture-ignore="1">开启后由插件拉取图片，可减少丢图，但采集会变慢。</p>
+        <p class="hint" data-figma-capture-ignore="1">When enabled, the extension fetches images to reduce missing assets, but capture may be slower.</p>
         <div class="actions" data-figma-capture-ignore="1">
-          <button class="capture" id="figmaCaptureBtn" type="button" data-figma-capture-ignore="1">开始采集</button>
+          <button class="capture" id="figmaCaptureBtn" type="button" data-figma-capture-ignore="1">Start Capture</button>
         </div>
       </div>
       <div class="footer" data-figma-capture-ignore="1">
-        <span class="credit" data-figma-capture-ignore="1">by 派大鑫</span>
+        <span class="credit" data-figma-capture-ignore="1">by Paidaxin</span>
         <div class="socials" data-figma-capture-ignore="1">
-          <a class="social-link" href="https://www.xiaohongshu.com/user/profile/5a2e96aab1da1465364b727b" target="_blank" rel="noopener noreferrer" aria-label="小红书" title="小红书" data-figma-capture-ignore="1">
+          <a class="social-link" href="https://www.xiaohongshu.com/user/profile/5a2e96aab1da1465364b727b" target="_blank" rel="noopener noreferrer" aria-label="Xiaohongshu" title="Xiaohongshu" data-figma-capture-ignore="1">
             <svg viewBox="0 0 1024 1024" aria-hidden="true" data-figma-capture-ignore="1">
               <path d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#FD2442"></path>
               <path d="M428.8 767.6928c4.4032-9.2672 8.0896-17.2544 12.032-25.1392a505.0368 505.0368 0 0 0 24.4224-49.8688 30.72 30.72 0 0 1 36.608-22.016c23.0912 1.5872 46.336 0.3584 70.4 0.3584v-289.9456c-16.2304 0-32.2048-0.5632-48.128 0-11.0592 0.5632-14.9504-2.9184-14.6432-14.3872 0.768-27.4432 0-54.9888 0-83.712h225.28v66.56c0 31.3344 0 31.3344-31.488 31.3344h-31.6416v289.9456h68.352c27.5456 0 27.5456 0 27.5456 27.904v58.4704c0 8.0896-2.0992 12.1856-11.1616 12.1856q-160.4096-0.3072-320.8192-0.256a51.2 51.2 0 0 1-6.7584-1.4336z" fill="#FFFFFF"></path>
@@ -229,7 +229,7 @@
               <path d="M431.1552 671.0784c-17.3568 33.5872-32.8704 63.7952-48.7424 93.7984a10.5984 10.5984 0 0 1-8.0384 4.352q-63.8976-0.768-128-2.304a87.7568 87.7568 0 0 1-17.1008-4.352l23.8592-46.4896c7.7824-15.36 15.36-30.72 23.7056-45.312a14.2336 14.2336 0 0 1 10.24-6.5024c39.1168 1.8944 78.2336 4.5056 117.3504 6.8096 7.8848 0.3584 15.3088 0 26.7264 0z" fill="#FFFFFF"></path>
             </svg>
           </a>
-          <a class="social-link" href="https://x.com/xin_pai88825" target="_blank" rel="noopener noreferrer" aria-label="推特" title="推特" data-figma-capture-ignore="1">
+          <a class="social-link" href="https://x.com/xin_pai88825" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter" data-figma-capture-ignore="1">
             <svg viewBox="0 0 1024 1024" aria-hidden="true" data-figma-capture-ignore="1">
               <path d="M778.41 96h141.142L611.2 448.427 973.952 928H689.92L467.456 637.141 212.906 928H71.68l329.813-376.96L53.504 96h291.243l201.088 265.856z m-49.535 747.52h78.208L302.25 176.043h-83.926z" fill="#2c2c2c"></path>
             </svg>
@@ -292,7 +292,7 @@
         return;
       }
       if (!res || !res.ok) {
-        console.error("Capture failed:", (res && res.error) || "未知错误");
+        console.error("Capture failed:", (res && res.error) || "Unknown error");
       }
     });
   });

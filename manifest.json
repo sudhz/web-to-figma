@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Web to Figma",
   "version": "1.0.0",
-  "description": "Web to Figma 一键抓取网页并转换为可编辑设计稿，By 派大鑫（小红书：https://www.xiaohongshu.com/user/profile/5a2e96aab1da1465364b727b）。",
+  "description": "Web to Figma captures web pages and converts them into editable design drafts. By Paidaxin (Xiaohongshu: https://www.xiaohongshu.com/user/profile/5a2e96aab1da1465364b727b).",
   "permissions": [
     "activeTab",
     "scripting",
