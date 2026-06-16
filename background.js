@@ -45,11 +45,9 @@ async function runCapture(tabId) {
 
 function saveResult(result) {
   const text = JSON.stringify(result, null, 2);
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const url = `data:application/json;charset=utf-8,${encodeURIComponent(text)}`;
   const filename = `figma-capture-${Date.now()}.json`;
-  chrome.downloads.download({ url, filename, saveAs: true }, () => {
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-  });
+  chrome.downloads.download({ url, filename, saveAs: true });
 }
 
 function normalizeConcurrency(value) {
